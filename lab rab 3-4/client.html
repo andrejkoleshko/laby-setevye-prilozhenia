@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>CORS Test</h1>
+    <button onclick="fetchData()">Get Data</button>
+
+    <script>
+        async function fetchData() {
+            try {
+                const res = await fetch('http://localhost:3000/');
+                const data = await res.json();
+                alert(JSON.stringify(data));
+            } catch (e) {
+                alert("CORS Error: " + e.message);
+            }
+        }
+    </script>
+</body>
+</html>
